@@ -729,7 +729,7 @@ export function LandingPage() {
             }}
           >
             <p style={{ margin: '4px 0' }}>
-              더블유부동산공인중개사사무소 | 대표 이광철 | 사업자등록번호 589-24-01721 | 통신판매업 제2025-인천부평-0992호
+              애드컨센트 | 대표 이광철 | 사업자등록번호 589-24-01721 | 통신판매업 제2025-인천부평-0992호
             </p>
             <p style={{ margin: '4px 0' }}>인천광역시 부평구 경원대로1344번길 34, 2층 256호 | 대표전화 1533-9077</p>
             <p style={{ marginTop: 8 }}>&copy; 2026 AdConcent. All rights reserved.</p>

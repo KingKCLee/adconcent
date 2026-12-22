@@ -20,7 +20,7 @@ export function TermsPage() {
         <div className="space-y-8 text-gray-700 leading-relaxed">
           <section>
             <h2 className="text-lg font-semibold text-gray-900 mb-2">제1조 (목적)</h2>
-            <p>본 약관은 더블유부동산공인중개사사무소(이하 "회사")가 운영하는 AdConcent 서비스(이하 "서비스")의 이용에 관한 조건 및 절차를 규정함을 목적으로 합니다.</p>
+            <p>본 약관은 애드컨센트(이하 "회사")가 운영하는 AdConcent 서비스(이하 "서비스")의 이용에 관한 조건 및 절차를 규정함을 목적으로 합니다.</p>
           </section>
 
           <section>
@@ -55,7 +55,7 @@ export function TermsPage() {
           </section>
 
           <section className="border-t border-gray-200 pt-6 mt-10 text-sm text-gray-500 space-y-1">
-            <p>더블유부동산공인중개사사무소 | 대표 이광철 | 사업자등록번호 589-24-01721</p>
+            <p>애드컨센트 | 대표 이광철 | 사업자등록번호 589-24-01721</p>
             <p>통신판매업 신고번호 제2025-인천부평-0992호</p>
             <p>인천광역시 부평구 경원대로1344번길 34, 2층 256호 | 대표전화 1533-9077</p>
           </section>
