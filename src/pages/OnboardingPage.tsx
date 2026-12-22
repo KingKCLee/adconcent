@@ -45,7 +45,7 @@ export function OnboardingPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full px-4 py-3 bg-gray-800 rounded-lg border border-gray-700 focus:border-blue-500 outline-none"
-              placeholder="예: 더블유부동산"
+              placeholder="예: 애드컨센트"
             />
           </div>
 

@@ -18,7 +18,7 @@ export function PrivacyPage() {
         <p className="text-sm text-gray-500 mb-10">시행일: 2026년 4월 13일</p>
 
         <p className="text-gray-700 leading-relaxed mb-10">
-          더블유부동산공인중개사사무소(이하 "회사")는 개인정보보호법에 따라 이용자의 개인정보를 보호하고 이와 관련한 고충을 신속하게 처리할 수 있도록 다음과 같이 개인정보처리방침을 수립·공개합니다.
+          애드컨센트(이하 "회사")는 개인정보보호법에 따라 이용자의 개인정보를 보호하고 이와 관련한 고충을 신속하게 처리할 수 있도록 다음과 같이 개인정보처리방침을 수립·공개합니다.
         </p>
 
         <div className="space-y-8 text-gray-700 leading-relaxed">
@@ -63,7 +63,7 @@ export function PrivacyPage() {
           </section>
 
           <section className="border-t border-gray-200 pt-6 mt-10 text-sm text-gray-500 space-y-1">
-            <p>더블유부동산공인중개사사무소 | 대표 이광철 | 사업자등록번호 589-24-01721</p>
+            <p>애드컨센트 | 대표 이광철 | 사업자등록번호 589-24-01721</p>
             <p>인천광역시 부평구 경원대로1344번길 34, 2층 256호</p>
           </section>
         </div>
