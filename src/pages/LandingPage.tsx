@@ -3,11 +3,13 @@ import {
   ArrowRight,
   Check,
   Sparkles,
-  ShieldOff,
-  Clock,
-  BarChart,
-  ShieldCheck,
-  TrendingUp,
+  Megaphone,
+  PlaySquare,
+  Search,
+  Globe,
+  BellRing,
+  LineChart,
+  Phone,
 } from 'lucide-react';
 
 const COLORS = {
@@ -38,149 +40,104 @@ const cardStyle: React.CSSProperties = {
   backdropFilter: 'blur(8px)',
 };
 
-const problems = [
-  {
-    emoji: '😤',
-    title: '광고비는 나가는데 전화·주문·예약이 없다',
-    desc: '클릭은 되는데 실제 고객이 아닌 봇이나 경쟁사 직원이 클릭하고 있을 수 있습니다. 부정클릭은 광고비를 낭비하고 광고 품질지수까지 낮춥니다. 병원·쇼핑몰·부동산·음식점 할 것 없이 모두 피해를 입습니다.',
-  },
-  {
-    emoji: '😰',
-    title: '경쟁사는 항상 상위에 있는데 나는 밀린다',
-    desc: '경쟁사는 자동입찰 솔루션으로 24시간 순위를 관리합니다. 수동으로 하루 한 번 확인하는 동안 이미 수십 번 밀려납니다.',
-  },
-  {
-    emoji: '😱',
-    title: '광고비를 올려도 성과가 안 나온다',
-    desc: '키워드별 최적 입찰가를 모르면 돈만 낭비합니다. 너무 낮으면 노출이 안 되고, 너무 높으면 수익이 없습니다.',
-  },
-];
+const TEL = '1533-9077';
+const TEL_HREF = 'tel:15339077';
 
-const causes = [
+const services = [
   {
-    icon: ShieldOff,
-    iconColor: '#F87171',
-    iconBg: 'rgba(239,68,68,0.1)',
-    border: 'rgba(239,68,68,0.25)',
-    title: '부정클릭 — 광고비의 평균 15~30%가 낭비됩니다',
-    desc: '경쟁사, 봇, 클릭 농장이 하루 수십 번 클릭합니다. 전화·주문·예약은 없는데 클릭비용만 나갑니다. 네이버는 사후 환급을 해주지만 기준이 까다롭고 이미 품질지수는 떨어진 후입니다.',
-  },
-  {
-    icon: Clock,
-    iconColor: '#FB923C',
-    iconBg: 'rgba(249,115,22,0.1)',
-    border: 'rgba(249,115,22,0.25)',
-    title: '수동 입찰 — 잠자는 사이 경쟁사에 밀립니다',
-    desc: '광고 경매는 24시간 진행됩니다. 아침에 확인하고 저녁에 조정하는 동안 경쟁사 자동입찰 시스템은 10분마다 최적화합니다.',
-  },
-  {
-    icon: BarChart,
-    iconColor: '#A78BFA',
-    iconBg: 'rgba(139,92,246,0.1)',
-    border: 'rgba(139,92,246,0.25)',
-    title: '비효율 키워드 — 노출 0회 키워드에 돈이 나갑니다',
-    desc: '전체 키워드의 30~40%는 노출조차 안 됩니다. 그런데 입찰가는 계속 나갑니다. 이걸 모르면 매달 수십만원이 증발합니다.',
-  },
-];
-
-const solutions = [
-  {
-    icon: ShieldCheck,
+    icon: Megaphone,
     color: '#60A5FA',
     bg: 'rgba(59,130,246,0.1)',
-    title: 'AI 부정클릭 실시간 차단',
-    items: [
-      '의심 IP 실시간 탐지',
-      '동일 IP 반복클릭 자동 차단',
-      '네이버 광고시스템에 즉시 반영',
-      '월간 절감 리포트 자동 발송',
-    ],
+    title: '메타 광고',
+    items: ['인스타그램·페이스북 집행', '소재·타깃 구성', '접수 양식 연결'],
   },
   {
-    icon: TrendingUp,
+    icon: PlaySquare,
+    color: '#F87171',
+    bg: 'rgba(239,68,68,0.1)',
+    title: '유튜브 광고',
+    items: ['영상 광고 집행', '지역·관심사 타깃', '조회·접수 성과 확인'],
+  },
+  {
+    icon: Search,
     color: '#34D399',
     bg: 'rgba(16,185,129,0.1)',
-    title: '24시간 자동입찰 최적화',
-    items: [
-      '10분마다 현재 순위 확인',
-      '목표 순위에 맞게 자동 입찰가 조정',
-      '최대 입찰가 초과 방지',
-      '시간대별 입찰 전략 적용',
-    ],
+    title: '네이버 광고',
+    items: ['파워링크 검색광고', '키워드·입찰 관리', '부정클릭 의심 IP 차단'],
+  },
+  {
+    icon: Globe,
+    color: '#A78BFA',
+    bg: 'rgba(139,92,246,0.1)',
+    title: '구글 광고',
+    items: ['검색·디맨드젠 캠페인', '전환 추적 설정', '매체 간 성과 비교'],
+  },
+];
+
+const management = [
+  {
+    icon: BellRing,
+    title: '접수 실시간 알림',
+    desc: '방문 예약이나 전화 문의가 들어오면 현장 담당자에게 바로 알립니다.',
+  },
+  {
+    icon: LineChart,
+    title: '현장별 통합 관리',
+    desc: '매체별 광고비와 접수 현황을 현장 단위로 한 화면에서 보여 드립니다.',
   },
   {
     icon: Sparkles,
-    color: '#A78BFA',
-    bg: 'rgba(139,92,246,0.1)',
-    title: 'AI 광고 성과 분석',
-    items: [
-      '비효율 키워드 자동 감지',
-      '광고비 낭비 구간 분석',
-      'AI 입찰가 조정 제안',
-      '매주 월요일 자동 리포트',
-    ],
+    title: '정기 성과 보고',
+    desc: '어느 매체에서 접수가 들어왔는지 확인할 수 있게 정리해 드립니다.',
   },
 ];
 
-const industries = [
-  { emoji: '🏥', name: '병원·의원', desc: '예약 없는 클릭 차단 + 시술 키워드 자동 순위 관리' },
-  { emoji: '🏠', name: '부동산·분양', desc: '분양 문의 늘리기 + 경쟁 단지 대비 노출 우위 확보' },
-  { emoji: '🛍', name: '쇼핑몰·이커머스', desc: '구매 전환 없는 클릭 제거 + 상품 키워드 최적 입찰' },
-  { emoji: '🍽', name: '음식점·서비스업', desc: '예약·주문 늘리기 + 지역 키워드 상위 노출 유지' },
+// 통합 관리에 등록된 현장(공개 범위는 대표 확인 사항 — PR 본문 참조)
+const sites = [
+  '송도 한내들 센트럴리버',
+  '송도 월드메르디앙',
+  '송도 센트럴파크 리버리치',
+  '송도 하늘채 아이비스퀘어',
+  '더샵 송도그란테르 오피스텔',
+  'e편한세상 제물포역 파크메종',
+  '용현 우방 아이유쉘 센트럴마린',
+  '연수 월드메르디앙 어반포레',
+  '포레나 인천학익',
+  '포레나 더샵 인천시청역',
+  '숭의역 라온프라이빗 스카이브',
+  '인하대역 수자인 로이센트',
+  '힐스테이트 구월아트파크',
+  '더샵 검단레이크파크',
+  '시티오씨엘 9단지 오션파크뷰',
+  '두산위브더제니스 부천 오피스텔',
+  '시흥거모 B1 호반써밋',
+  '인덕원 퍼스비엘 민간임대',
+  '용인 푸르지오 클루센트',
+  'SK원삼 센트레빌 퍼스트원',
+  '평택고덕 수자인풍경채',
 ];
 
-const stats = [
-  { value: '99.2%', label: '부정클릭 차단율' },
-  { value: '23%', label: '평균 광고비 절감' },
-  { value: '98.3%', label: '자동입찰 적중률' },
-  { value: '3분', label: '평균 설치 시간' },
+const strengths = [
+  { title: '성과 측정 5가지 기본 설정', desc: '접수, 전화, 카카오톡, 30초 이상 머묾, 끝까지 읽음을 함께 잽니다.' },
+  { title: '광고 문구 사전 검사', desc: '분양 광고에서 문제가 될 표현을 집행 전에 걸러 냅니다.' },
+  { title: '확인 후 집행', desc: '캠페인은 꺼진 상태로 만들고, 광고주 확인을 받은 뒤에 켭니다.' },
+  { title: '부정클릭 대응', desc: '반복 클릭이 의심되는 IP를 찾아 네이버 광고에서 차단합니다.' },
+  { title: '매체를 한곳에서', desc: '메타·유튜브·네이버·구글을 따로 맡기지 않고 한 팀이 함께 봅니다.' },
+  { title: '지어낸 숫자 없음', desc: '보고서에는 실제 집행·접수 자료만 씁니다.' },
 ];
 
-type PlanStyle = 'free' | 'normal' | 'highlight';
+const steps = [
+  { title: '상담', desc: '현장 상황과 목표를 듣습니다' },
+  { title: '제안', desc: '매체 구성과 예산안을 드립니다' },
+  { title: '세팅', desc: '추적·캠페인을 준비하고 확인받습니다' },
+  { title: '집행', desc: '매일 살피고 조정합니다' },
+  { title: '보고', desc: '접수와 광고비를 정리해 드립니다' },
+];
 
-const plans: {
-  name: string;
-  price: string;
-  desc: string;
-  features: string[];
-  cta: string;
-  badge?: string;
-  style: PlanStyle;
-}[] = [
-  {
-    name: 'Free',
-    price: '0',
-    desc: '지금 바로 시작',
-    features: ['부정클릭 탐지 (무제한)', 'IP 차단 월 3개', 'AI 분석 월 1회', '클릭 로그 3일 보관'],
-    cta: '무료로 시작',
-    badge: '신용카드 불필요',
-    style: 'free',
-  },
-  {
-    name: 'Starter',
-    price: '9,900',
-    desc: '소규모 광고주',
-    features: ['IP 차단 무제한', 'AI 분석 월 30회', '자동입찰 키워드 50개', '환급 CSV 다운로드'],
-    cta: '시작하기',
-    style: 'normal',
-  },
-  {
-    name: 'Growth',
-    price: '24,900',
-    desc: '성장 중인 비즈니스',
-    badge: '가장 인기',
-    features: ['Starter 전부 포함', '구글 광고 연동', '키워드 자동 확장', 'AI 주간 리포트'],
-    cta: '시작하기',
-    style: 'highlight',
-  },
-  {
-    name: 'Pro',
-    price: '49,900',
-    desc: '대규모·대행사용',
-    features: ['Growth 전부 포함', 'Meta · YouTube 연동', 'AI 분석 무제한', '다중 사이트 (5개)'],
-    cta: '시작하기',
-    style: 'normal',
-  },
+const proposal = [
+  { title: '맡기실 수 있는 범위', desc: '네 가지 매체 가운데 필요한 것만 고르실 수 있습니다. 한 매체부터 시작해 늘려 가셔도 됩니다.' },
+  { title: '준비하실 것', desc: '현장명, 상담 전화번호, 운영 중인 홈페이지 주소. 광고 계정이 없으면 개설부터 도와 드립니다.' },
+  { title: '비용과 기간', desc: '현장 규모와 매체 구성에 따라 달라 상담 후 제안서로 안내드립니다.' },
 ];
 
 const gradientText: React.CSSProperties = {
@@ -191,8 +148,17 @@ const gradientText: React.CSSProperties = {
 };
 
 export function LandingPage() {
+  const h2: React.CSSProperties = { fontSize: 'clamp(30px, 4vw, 44px)', fontWeight: 800, color: COLORS.white, marginBottom: 16 };
+  const lead: React.CSSProperties = { color: COLORS.gray400, fontSize: 18 };
+  const grid = (min: number): React.CSSProperties => ({
+    display: 'grid',
+    gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))`,
+    gap: 20,
+  });
+  const head: React.CSSProperties = { textAlign: 'center', marginBottom: 56 };
+
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: COLORS.bgDark, color: COLORS.white }}>
+    <div style={{ minHeight: '100vh', backgroundColor: COLORS.bgDark, color: COLORS.white, wordBreak: 'keep-all' }}>
       {/* Navigation */}
       <nav
         style={{
@@ -204,28 +170,18 @@ export function LandingPage() {
           borderBottom: `1px solid ${COLORS.cardBorder}`,
         }}
       >
-        <div
-          style={{
-            ...containerStyle,
-            height: '64px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
+        <div style={{ ...containerStyle, height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
             <img src="/logo.svg" alt="A" width={32} height={32} style={{ width: 32, height: 32, borderRadius: 8 }} />
-            <span style={{ color: COLORS.white, fontWeight: 600, fontSize: 18 }}>AdConcent</span>
+            <span style={{ color: COLORS.white, fontWeight: 600, fontSize: 18 }}>애드컨센트</span>
           </Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-            {/* Worker 로그인 페이지(/login, Google OAuth)로 라우팅. React Router Link 대신
-                <a>를 써서 full page reload를 유발하고 Cloudflare Workers Route가 가로채도록 함.
-                Phase Zeta-J. */}
+            {/* Worker 로그인 페이지(/login)로 full page reload — Workers Route가 가로챈다. */}
             <a href="/login" style={{ fontSize: 14, color: COLORS.gray400, textDecoration: 'none' }}>
               로그인
             </a>
-            <Link
-              to="/signup"
+            <a
+              href="#contact"
               style={{
                 fontSize: 14,
                 backgroundColor: '#2563EB',
@@ -236,8 +192,8 @@ export function LandingPage() {
                 textDecoration: 'none',
               }}
             >
-              무료 시작
-            </Link>
+              상담 신청
+            </a>
           </div>
         </div>
       </nav>
@@ -247,8 +203,7 @@ export function LandingPage() {
         style={{
           position: 'relative',
           overflow: 'hidden',
-          background:
-            'radial-gradient(ellipse at center, rgba(37,99,235,0.18) 0%, transparent 70%), #0A0A0F',
+          background: 'radial-gradient(ellipse at center, rgba(37,99,235,0.18) 0%, transparent 70%), #0A0A0F',
         }}
       >
         <div style={{ ...containerStyle, maxWidth: 960, padding: '96px 24px', textAlign: 'center', position: 'relative' }}>
@@ -265,166 +220,71 @@ export function LandingPage() {
             }}
           >
             <Sparkles style={{ width: 14, height: 14, color: '#60A5FA' }} />
-            <span style={{ fontSize: 12, color: '#93C5FD', fontWeight: 500 }}>✦ 네이버 광고 자동화 솔루션</span>
+            <span style={{ fontSize: 12, color: '#93C5FD', fontWeight: 500 }}>분양 광고 대행 · 애드컨센트</span>
           </div>
 
           <h1
             style={{
-              fontSize: 'clamp(40px, 6vw, 72px)',
+              fontSize: 'clamp(36px, 6vw, 68px)',
               fontWeight: 800,
               letterSpacing: '-0.02em',
               marginBottom: 24,
-              lineHeight: 1.1,
+              lineHeight: 1.15,
               color: COLORS.white,
             }}
           >
-            광고비는 나가는데
+            분양 현장 광고,
             <br />
-            전화·주문·예약이 <span style={gradientText}>안 오는 이유</span>
+            <span style={gradientText}>접수로 이어지게</span> 운영합니다
           </h1>
 
-          <p
-            style={{
-              fontSize: 'clamp(16px, 2vw, 20px)',
-              color: COLORS.gray400,
-              maxWidth: 640,
-              margin: '0 auto 40px',
-              lineHeight: 1.6,
-            }}
-          >
-            부정클릭이 광고비를 갉아먹고, 경쟁사는 자동으로 순위를 올립니다.
+          <p style={{ fontSize: 'clamp(16px, 2vw, 20px)', color: COLORS.gray400, maxWidth: 640, margin: '0 auto 40px', lineHeight: 1.6 }}>
+            메타·유튜브·네이버·구글 광고를 한 팀이 맡아 집행하고,
             <br />
-            AdConcent가 24시간 지켜드립니다.
+            접수와 광고비를 현장별로 투명하게 보여 드립니다.
           </p>
 
-          <Link
-            to="/signup"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              backgroundColor: '#2563EB',
-              color: COLORS.white,
-              padding: '16px 32px',
-              borderRadius: 999,
-              fontWeight: 600,
-              textDecoration: 'none',
-              boxShadow: '0 0 60px rgba(37,99,235,0.35)',
-            }}
-          >
-            무료로 시작하기 (신용카드 불필요)
-            <ArrowRight style={{ width: 16, height: 16 }} />
-          </Link>
-
-          <p style={{ marginTop: 24, fontSize: 14, color: COLORS.gray500 }}>⚡ 3분 만에 설치</p>
+          <div style={{ display: 'flex', gap: 16, justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
+            <a
+              href="#contact"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                backgroundColor: '#2563EB',
+                color: COLORS.white,
+                padding: '16px 32px',
+                borderRadius: 999,
+                fontWeight: 600,
+                textDecoration: 'none',
+                boxShadow: '0 0 60px rgba(37,99,235,0.35)',
+              }}
+            >
+              상담 신청하기
+              <ArrowRight style={{ width: 16, height: 16 }} />
+            </a>
+            <a href={TEL_HREF} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: COLORS.white, fontWeight: 700, fontSize: 20, textDecoration: 'none' }}>
+              <Phone style={{ width: 18, height: 18, color: '#93C5FD' }} />
+              {TEL}
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Problem */}
+      {/* Services */}
       <section style={{ backgroundColor: COLORS.bgSlate, ...sectionPadding }}>
         <div style={containerStyle}>
-          <div style={{ textAlign: 'center', marginBottom: 64 }}>
-            <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800, color: COLORS.white, marginBottom: 16 }}>
-              혹시 이런 경험 <span style={gradientText}>있으신가요?</span>
+          <div style={head}>
+            <h2 style={h2}>
+              애드컨센트가 <span style={gradientText}>하는 일</span>
             </h2>
-            <p style={{ color: COLORS.gray400, fontSize: 18 }}>
-              네이버 광고를 운영하는 광고주 10명 중 8명이 이 문제를 겪고 있습니다
-            </p>
+            <p style={lead}>분양 현장에 맞는 매체를 골라 집행부터 관리까지 맡습니다</p>
           </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: 20,
-            }}
-          >
-            {problems.map((p) => (
-              <div key={p.title} style={{ ...cardStyle, padding: 32 }}>
-                <div style={{ fontSize: 48, marginBottom: 20 }}>{p.emoji}</div>
-                <h3 style={{ fontSize: 20, fontWeight: 600, marginBottom: 12, color: COLORS.white, lineHeight: 1.4 }}>
-                  "{p.title}"
-                </h3>
-                <p style={{ color: COLORS.gray400, fontSize: 14, lineHeight: 1.7 }}>{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Causes */}
-      <section style={{ backgroundColor: COLORS.bgDark, ...sectionPadding }}>
-        <div style={{ ...containerStyle, maxWidth: 960 }}>
-          <div style={{ textAlign: 'center', marginBottom: 64 }}>
-            <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800, color: COLORS.white }}>
-              당신의 광고비가 새는 <span style={gradientText}>3가지 구멍</span>
-            </h2>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-            {causes.map((c) => {
-              const Icon = c.icon;
-              return (
-                <div
-                  key={c.title}
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: 24,
-                    alignItems: 'flex-start',
-                    backgroundColor: COLORS.cardBg,
-                    border: `1px solid ${c.border}`,
-                    borderRadius: 16,
-                    padding: 32,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 64,
-                      height: 64,
-                      flexShrink: 0,
-                      borderRadius: 16,
-                      backgroundColor: c.iconBg,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Icon style={{ width: 32, height: 32, color: c.iconColor }} />
-                  </div>
-                  <div style={{ flex: '1 1 300px' }}>
-                    <h3 style={{ fontSize: 22, fontWeight: 600, color: COLORS.white, marginBottom: 12, lineHeight: 1.4 }}>
-                      {c.title}
-                    </h3>
-                    <p style={{ color: COLORS.gray400, lineHeight: 1.7 }}>{c.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Solutions */}
-      <section style={{ backgroundColor: COLORS.bgSlate, ...sectionPadding }}>
-        <div style={containerStyle}>
-          <div style={{ textAlign: 'center', marginBottom: 64 }}>
-            <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800, color: COLORS.white }}>
-              AdConcent가 <span style={gradientText}>이렇게 해결합니다</span>
-            </h2>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: 20,
-            }}
-          >
-            {solutions.map((s) => {
+          <div style={grid(240)}>
+            {services.map((s) => {
               const Icon = s.icon;
               return (
-                <div key={s.title} style={{ ...cardStyle, padding: 32 }}>
+                <div key={s.title} style={{ ...cardStyle, padding: 28 }}>
                   <div
                     style={{
                       width: 56,
@@ -442,10 +302,7 @@ export function LandingPage() {
                   <h3 style={{ fontSize: 20, fontWeight: 600, color: COLORS.white, marginBottom: 20 }}>{s.title}</h3>
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
                     {s.items.map((item) => (
-                      <li
-                        key={item}
-                        style={{ display: 'flex', gap: 8, fontSize: 14, color: COLORS.gray300, alignItems: 'flex-start' }}
-                      >
+                      <li key={item} style={{ display: 'flex', gap: 8, fontSize: 14, color: COLORS.gray300, alignItems: 'flex-start' }}>
                         <Check style={{ width: 16, height: 16, color: s.color, flexShrink: 0, marginTop: 2 }} />
                         <span>{item}</span>
                       </li>
@@ -455,52 +312,92 @@ export function LandingPage() {
               );
             })}
           </div>
+
+          <div style={{ ...grid(260), marginTop: 20 }}>
+            {management.map((m) => {
+              const Icon = m.icon;
+              return (
+                <div key={m.title} style={{ ...cardStyle, padding: 28, display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+                  <Icon style={{ width: 24, height: 24, color: '#93C5FD', flexShrink: 0, marginTop: 2 }} />
+                  <div>
+                    <h3 style={{ fontSize: 17, fontWeight: 600, color: COLORS.white, marginBottom: 6 }}>{m.title}</h3>
+                    <p style={{ fontSize: 14, color: COLORS.gray400, lineHeight: 1.6 }}>{m.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Industries */}
+      {/* Sites */}
       <section style={{ backgroundColor: COLORS.bgDark, ...sectionPadding }}>
         <div style={containerStyle}>
-          <div style={{ textAlign: 'center', marginBottom: 64 }}>
-            <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800, color: COLORS.white }}>
-              모든 업종에서 <span style={gradientText}>효과를 검증했습니다</span>
+          <div style={head}>
+            <h2 style={h2}>
+              함께한 <span style={gradientText}>현장</span>
             </h2>
+            <p style={lead}>애드컨센트가 광고와 접수를 관리해 온 분양 현장입니다</p>
           </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: 20,
-            }}
-          >
-            {industries.map((i) => (
-              <div key={i.name} style={{ ...cardStyle, padding: 28 }}>
-                <div style={{ fontSize: 36, marginBottom: 16 }}>{i.emoji}</div>
-                <h3 style={{ fontSize: 18, fontWeight: 600, color: COLORS.white, marginBottom: 8 }}>{i.name}</h3>
-                <p style={{ fontSize: 14, color: COLORS.gray400, lineHeight: 1.6 }}>{i.desc}</p>
+        </div>
+        <style>{`
+          @keyframes adc-marquee-l { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+          @keyframes adc-marquee-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+          @media (prefers-reduced-motion: reduce) { .adc-marquee-track { animation-duration: 240s !important; } }
+        `}</style>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 14,
+            overflow: 'hidden',
+            maskImage: 'linear-gradient(to right, transparent, #000 18%, #000 82%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, #000 18%, #000 82%, transparent)',
+          }}
+        >
+          {[0, 1, 2].map((row) => {
+            const names = sites.filter((_, i) => i % 3 === row);
+            return (
+              <div
+                key={row}
+                className="adc-marquee-track"
+                style={{
+                  display: 'flex',
+                  width: 'max-content',
+                  animation: `${row % 2 === 0 ? 'adc-marquee-l' : 'adc-marquee-r'} ${46 + row * 8}s linear infinite`,
+                }}
+              >
+                {[...names, ...names].map((name, i) => (
+                  <span
+                    key={i}
+                    aria-hidden={i >= names.length}
+                    style={{
+                      ...cardStyle,
+                      borderRadius: 999,
+                      padding: '8px 18px',
+                      marginRight: 12,
+                      fontSize: 14,
+                      color: COLORS.gray300,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {name}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* Stats */}
-      <section
-        style={{
-          background: 'linear-gradient(to right, #1E3A8A, #581C87)',
-          padding: '80px 0',
-        }}
-      >
-        <div style={containerStyle}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              gap: 16,
-            }}
-          >
-            {stats.map((s) => (
+      {/* Numbers */}
+      <section style={{ background: 'linear-gradient(to right, #1E3A8A, #581C87)', padding: '80px 0' }}>
+        <div style={{ ...containerStyle, maxWidth: 720 }}>
+          <div style={grid(220)}>
+            {[
+              { value: `${sites.length}곳`, label: '통합 관리 현장' },
+              { value: '4개 매체', label: '메타 · 유튜브 · 네이버 · 구글' },
+            ].map((s) => (
               <div
                 key={s.label}
                 style={{
@@ -512,9 +409,7 @@ export function LandingPage() {
                   backdropFilter: 'blur(8px)',
                 }}
               >
-                <p style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800, ...gradientText, marginBottom: 8 }}>
-                  {s.value}
-                </p>
+                <p style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800, ...gradientText, marginBottom: 8 }}>{s.value}</p>
                 <p style={{ fontSize: 14, color: '#E0E7FF' }}>{s.label}</p>
               </div>
             ))}
@@ -522,162 +417,111 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Pricing */}
+      {/* Strengths */}
       <section style={{ backgroundColor: COLORS.bgSlate, ...sectionPadding }}>
         <div style={containerStyle}>
-          <div style={{ textAlign: 'center', marginBottom: 64 }}>
-            <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800, color: COLORS.white, marginBottom: 16 }}>
-              명확한 <span style={gradientText}>요금제</span>
+          <div style={head}>
+            <h2 style={h2}>
+              애드컨센트가 <span style={gradientText}>다른 점</span>
             </h2>
-            <p style={{ color: COLORS.gray400, fontSize: 18 }}>무료로 시작해서 필요할 때 업그레이드하세요</p>
+            <p style={lead}>광고비가 접수로 이어지는지 확인할 수 있게 이런 기준으로 일합니다</p>
           </div>
+          <div style={grid(280)}>
+            {strengths.map((s) => (
+              <div key={s.title} style={{ ...cardStyle, padding: 28 }}>
+                <h3 style={{ fontSize: 18, fontWeight: 600, color: COLORS.white, marginBottom: 8 }}>{s.title}</h3>
+                <p style={{ fontSize: 14, color: COLORS.gray400, lineHeight: 1.7 }}>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: 20,
-            }}
-          >
-            {plans.map((plan) => {
-              const isFree = plan.style === 'free';
-              const isHighlight = plan.style === 'highlight';
-              const cardBg = isHighlight
-                ? 'linear-gradient(180deg, rgba(59,130,246,0.12), rgba(139,92,246,0.04))'
-                : isFree
-                ? 'linear-gradient(180deg, rgba(59,130,246,0.18), rgba(59,130,246,0.02))'
-                : COLORS.cardBg;
-              const cardBorder = isHighlight
-                ? '2px solid rgba(59,130,246,0.55)'
-                : isFree
-                ? '2px solid rgba(96,165,250,0.45)'
-                : `1px solid ${COLORS.cardBorder}`;
-              const shadow = isHighlight ? '0 0 60px rgba(37,99,235,0.25)' : 'none';
-              const checkColor = isHighlight ? '#60A5FA' : isFree ? '#93C5FD' : COLORS.gray500;
-              const buttonBg = isHighlight || isFree ? '#2563EB' : 'rgba(255,255,255,0.05)';
-              const buttonBorder = isHighlight || isFree ? 'none' : `1px solid ${COLORS.cardBorder}`;
-
-              return (
+      {/* Process */}
+      <section style={{ backgroundColor: COLORS.bgDark, ...sectionPadding }}>
+        <div style={containerStyle}>
+          <div style={head}>
+            <h2 style={h2}>
+              일하는 <span style={gradientText}>순서</span>
+            </h2>
+            <p style={lead}>단계마다 광고주 확인을 받고 다음으로 넘어갑니다</p>
+          </div>
+          <div style={grid(180)}>
+            {steps.map((s, i) => (
+              <div key={s.title} style={{ ...cardStyle, padding: 24 }}>
                 <div
-                  key={plan.name}
                   style={{
-                    position: 'relative',
-                    background: cardBg,
-                    border: cardBorder,
-                    borderRadius: 16,
-                    padding: 28,
-                    boxShadow: shadow,
+                    width: 32,
+                    height: 32,
+                    borderRadius: 999,
+                    background: 'linear-gradient(135deg, #3B82F6, #8B5CF6)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    fontSize: 14,
+                    marginBottom: 14,
                   }}
                 >
-                  {plan.badge && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: -12,
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      <span
-                        style={{
-                          color: COLORS.white,
-                          fontSize: 12,
-                          fontWeight: 700,
-                          padding: '4px 12px',
-                          borderRadius: 999,
-                          background: isFree ? '#3B82F6' : 'linear-gradient(to right, #3B82F6, #8B5CF6)',
-                        }}
-                      >
-                        {plan.badge}
-                      </span>
-                    </div>
-                  )}
-
-                  <div style={{ marginBottom: 24 }}>
-                    <h3 style={{ fontSize: 24, fontWeight: 700, color: COLORS.white, marginBottom: 4 }}>{plan.name}</h3>
-                    <p style={{ fontSize: 14, color: COLORS.gray500, marginBottom: 20 }}>{plan.desc}</p>
-                    <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-                      <span style={{ fontSize: 36, fontWeight: 800, color: COLORS.white }}>{plan.price}</span>
-                      <span style={{ color: COLORS.gray500 }}>원/월</span>
-                    </div>
-                  </div>
-
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 32px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    {plan.features.map((f, i) => (
-                      <li
-                        key={i}
-                        style={{ display: 'flex', gap: 8, fontSize: 14, color: COLORS.gray300, alignItems: 'flex-start' }}
-                      >
-                        <Check style={{ width: 16, height: 16, color: checkColor, flexShrink: 0, marginTop: 2 }} />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    to="/signup"
-                    style={{
-                      display: 'block',
-                      textAlign: 'center',
-                      width: '100%',
-                      padding: '12px 0',
-                      borderRadius: 12,
-                      fontWeight: 600,
-                      backgroundColor: buttonBg,
-                      color: COLORS.white,
-                      border: buttonBorder,
-                      textDecoration: 'none',
-                    }}
-                  >
-                    {plan.cta}
-                  </Link>
+                  {i + 1}
                 </div>
-              );
-            })}
+                <h3 style={{ fontSize: 17, fontWeight: 600, color: COLORS.white, marginBottom: 6 }}>{s.title}</h3>
+                <p style={{ fontSize: 14, color: COLORS.gray400, lineHeight: 1.6 }}>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About + Proposal */}
+      <section style={{ backgroundColor: COLORS.bgSlate, ...sectionPadding }}>
+        <div style={containerStyle}>
+          <div style={head}>
+            <h2 style={h2}>
+              회사 <span style={gradientText}>소개</span>
+            </h2>
+            <p style={{ ...lead, maxWidth: 720, margin: '0 auto', lineHeight: 1.7 }}>
+              애드컨센트는 분양 현장의 온라인 광고를 맡는 광고 대행사입니다. 자체 개발한 통합 관리 화면으로 매체별 광고비와 접수를
+              현장 단위로 정리해, 광고가 실제 문의로 이어지는지 광고주가 직접 확인할 수 있게 합니다.
+            </p>
+          </div>
+          <div style={grid(280)}>
+            {proposal.map((p) => (
+              <div key={p.title} style={{ ...cardStyle, padding: 28 }}>
+                <h3 style={{ fontSize: 18, fontWeight: 600, color: COLORS.white, marginBottom: 8 }}>{p.title}</h3>
+                <p style={{ fontSize: 14, color: COLORS.gray400, lineHeight: 1.7 }}>{p.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section
-        style={{
-          background: 'linear-gradient(to right, #2563EB, #9333EA)',
-          padding: '96px 0',
-          textAlign: 'center',
-        }}
-      >
+      <section id="contact" style={{ background: 'linear-gradient(to right, #2563EB, #9333EA)', padding: '96px 0', textAlign: 'center' }}>
         <div style={{ ...containerStyle, maxWidth: 720 }}>
-          <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800, color: COLORS.white, marginBottom: 16 }}>
-            지금 바로 시작하세요
-          </h2>
+          <h2 style={{ ...h2 }}>상담 신청</h2>
           <p style={{ fontSize: 'clamp(16px, 2vw, 20px)', color: '#DBEAFE', marginBottom: 40 }}>
-            3분 설치 · 신용카드 불필요 · 언제든 업그레이드
+            전화 주시면 현장 상황을 듣고 제안서를 보내 드립니다
           </p>
-
-          <Link
-            to="/signup"
+          <a
+            href={TEL_HREF}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 8,
+              gap: 10,
               backgroundColor: COLORS.white,
               color: '#1D4ED8',
               padding: '20px 40px',
               borderRadius: 999,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: 700,
               textDecoration: 'none',
               boxShadow: '0 25px 50px -12px rgba(0,0,0,0.4)',
             }}
           >
-            무료로 시작하기
-            <ArrowRight style={{ width: 20, height: 20 }} />
-          </Link>
-
-          <p style={{ marginTop: 32, fontSize: 14, color: '#BFDBFE' }}>
-            병원·쇼핑몰·부동산·음식점 광고주들이 매달 평균 23% 광고비를 절감하고 있습니다
-          </p>
+            <Phone style={{ width: 20, height: 20 }} />
+            {TEL}
+          </a>
         </div>
       </section>
 
@@ -693,9 +537,9 @@ export function LandingPage() {
           <div style={{ textAlign: 'center', marginBottom: 24 }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
               <img src="/logo.svg" alt="A" width={28} height={28} style={{ width: 28, height: 28, borderRadius: 8 }} />
-              <p style={{ fontSize: 18, fontWeight: 600, color: COLORS.white, margin: 0 }}>AdConcent</p>
+              <p style={{ fontSize: 18, fontWeight: 600, color: COLORS.white, margin: 0 }}>애드컨센트</p>
             </div>
-            <p style={{ fontSize: 14, color: COLORS.gray400, margin: 0 }}>AI 검색광고 자동화 플랫폼</p>
+            <p style={{ fontSize: 14, color: COLORS.gray400, margin: 0 }}>분양 광고 대행</p>
           </div>
 
           <div
