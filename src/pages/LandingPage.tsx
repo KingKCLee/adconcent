@@ -188,7 +188,6 @@ const steps = [
   { title: '제안·견적', desc: '현장에 맞게 매체와 예산을 조정해 드립니다.' },
   { title: '제작', desc: '홈페이지·영상·광고 소재를 만들고 접수를 시험합니다.' },
   { title: '광고 집행', desc: '매주 성과와 상담 결과를 보고 광고를 고칩니다.' },
-  { title: '결산', desc: '사용 내역과 결과를 자료로 제출합니다.' },
 ];
 
 const prepare = [
@@ -719,7 +718,6 @@ export function LandingPage() {
 
           <h3 style={{ fontSize: 20, fontWeight: 700, margin: '56px 0 20px', textAlign: 'center' }}>진행 순서</h3>
           <Cards items={steps} min={170} numbered />
-          <p style={noteStyle}>집행하지 못한 광고 예산은 협의해 다른 매체로 옮기거나 정산합니다.</p>
         </div>
       </section>
 
