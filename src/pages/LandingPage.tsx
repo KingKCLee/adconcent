@@ -392,10 +392,9 @@ export function LandingPage() {
 
       {/* Numbers */}
       <section style={{ background: 'linear-gradient(to right, #1E3A8A, #581C87)', padding: '80px 0' }}>
-        <div style={{ ...containerStyle, maxWidth: 720 }}>
+        <div style={{ ...containerStyle, maxWidth: 420 }}>
           <div style={grid(220)}>
             {[
-              { value: `${sites.length}곳`, label: '통합 관리 현장' },
               { value: '4개 매체', label: '메타 · 유튜브 · 네이버 · 구글' },
             ].map((s) => (
               <div
